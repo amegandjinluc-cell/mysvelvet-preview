@@ -3,12 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="0; url=https://hst8tc-ip-102-64-153-220.tunnelmole.net/">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>Mys Velvet — Aperçu</title>
-<style>body{font-family:system-ui,sans-serif;background:#2e012a;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#f3d9a4}</style>
+<style>
+  body{font-family:system-ui,sans-serif;background:#2e012a;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:1.5rem}
+  a{color:#f3d9a4}
+</style>
 </head>
 <body>
-<p>Redirection vers l’aperçu Mys Velvet… <a href="https://hst8tc-ip-102-64-153-220.tunnelmole.net/">Ouvrir la boutique</a></p>
-<script>location.replace("https://hst8tc-ip-102-64-153-220.tunnelmole.net/");</script>
+<p id="status">Redirection vers l’aperçu Mys Velvet…</p>
+<noscript><p>Activez JavaScript ou ouvrez directement <a href="https://amegandjinluc-cell.github.io/mysvelvet-preview/">cette page</a>.</p></noscript>
+<script>
+(async () => {
+  const status = document.getElementById('status');
+  try {
+    const r = await fetch('target.txt?ts=' + Date.now(), { cache: 'no-store' });
+    const url = (await r.text()).trim();
+    if (url.startsWith('https://')) {
+      location.replace(url);
+      return;
+    }
+  } catch (e) {}
+  status.textContent = 'Lien temporairement indisponible. Nouvelle tentative dans quelques secondes…';
+  setTimeout(() => location.reload(), 15000);
+})();
+</script>
 </body>
 </html>
